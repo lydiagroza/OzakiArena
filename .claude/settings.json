@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --js --no-eslint --no-tailwind --no-src-dir --app --no-import-alias --yes)",
+      "Bash(npx create-next-app@latest . --js --no-eslint --no-tailwind --no-src-dir --app --no-import-alias --yes --name ozaki-arena)",
+      "Bash(npx create-next-app@latest ozaki-arena --js --no-eslint --no-tailwind --no-src-dir --app --no-import-alias --yes)",
+      "Bash(cp -r /tmp/ozaki-arena/. /Users/lydiagroza/Desktop/GitHub/OzakiArena/ && ls /Users/lydiagroza/Desktop/GitHub/OzakiArena)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(npm install *)",
+      "Bash(kill %1)",
+      "WebFetch(domain:www.facebook.com)",
+      "WebFetch(domain:m.facebook.com)",
+      "WebSearch",
+      "WebFetch(domain:www.naturalhigh.ro)",
+      "Bash(curl -s \"https://www.naturalhigh.ro\")",
+      "Bash(curl -s \"https://www.naturalhigh.ro/assets/css/style.css\")"
+    ]
+  }
+}

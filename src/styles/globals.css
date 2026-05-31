@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ── Font CSS variables (set by Google Fonts link in Layout) ───────── */
+:root {
+  --font-anton: 'Anton';
+  --font-barlow-condensed: 'Barlow Condensed';
+  --font-barlow: 'Barlow';
+  --font-space-mono: 'Space Mono';
+}
+
+/* ── Ozaki Arena Design System — Tailwind 4 Theme ─────────────────── */
+@theme {
+  /* Toxic lime — primary oxygen glow */
+  --color-toxic-50:  #f4fbe2;
+  --color-toxic-100: #e6f7bb;
+  --color-toxic-200: #d0ef80;
+  --color-toxic-300: #b8e644;
+  --color-toxic-400: #a6e635;
+  --color-toxic-500: #88c70a;
+  --color-toxic-600: #7db717;
+  --color-toxic-700: #5f8f0a;
+  --color-toxic-800: #4a6f0c;
+  --color-toxic-900: #3a560f;
+
+  /* Concrete — gritty dark neutrals */
+  --color-concrete-50:  #f5f5f4;
+  --color-concrete-100: #d8d8d5;
+  --color-concrete-200: #aaaaa5;
+  --color-concrete-300: #7c7c77;
+  --color-concrete-400: #4c4c4a;
+  --color-concrete-500: #2f2f2f;
+  --color-concrete-600: #262626;
+  --color-concrete-700: #1a1a1a;
+  --color-concrete-800: #111111;
+  --color-concrete-900: #0a0a0a;
+  --color-concrete-950: #040404;
+
+  /* Earthy texture accents */
+  --color-olive: #7b9a4e;
+  --color-moss:  #5b634e;
+
+  /* shadcn color mappings */
+  --color-background:         #0a0a0a;
+  --color-foreground:         #f5f5f4;
+  --color-primary:            #88c70a;
+  --color-primary-foreground: #040404;
+  --color-secondary:          #262626;
+  --color-secondary-foreground: #d8d8d5;
+  --color-muted:              #1a1a1a;
+  --color-muted-foreground:   #7c7c77;
+  --color-accent:             #a6e635;
+  --color-accent-foreground:  #040404;
+  --color-border:             #1a1a1a;
+  --color-input:              #1a1a1a;
+  --color-ring:               #88c70a;
+  --color-card:               #1a1a1a;
+  --color-card-foreground:    #f5f5f4;
+
+  /* Typography — Arena font stack */
+  --font-display: var(--font-anton), 'Impact', 'Arial Black', sans-serif;
+  --font-cond:    var(--font-barlow-condensed), sans-serif;
+  --font-sans:    var(--font-barlow), system-ui, sans-serif;
+  --font-mono:    var(--font-space-mono), 'Courier New', monospace;
+
+  /* Glow shadows */
+  --shadow-glow-sm: 0 0 16px 0 rgba(166,230,53,.35);
+  --shadow-glow:    0 0 40px -4px rgba(136,199,10,.55);
+  --shadow-glow-lg: 0 0 90px -10px rgba(136,199,10,.7);
+  --shadow-panel:   0 24px 60px -20px rgba(0,0,0,.9);
+
+  /* Border radii */
+  --radius-tile: 4px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+  --radius-xl:   8px;
+  --radius-full: 9999px;
+}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+:root { color-scheme: dark; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 56px;
+  overflow-x: hidden;
+  scrollbar-color: #88c70a #111;
+  scrollbar-width: thin;
+}
+
+body {
+  background: #040404;
+  color: #d8d8d5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: #a6e635; color: #040404; }
+
+/* ── Custom Textures & Effects ─────────────────────────────────────── */
+.concrete-tex {
+  position: relative;
+  background-color: #1c1c1c;
+  background-image:
+    radial-gradient(120% 90% at 50% 35%, rgba(136,199,10,.08), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-blend-mode: overlay;
+}
+
+.concrete-tex::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 110% at 50% 40%, transparent 40%, rgba(0,0,0,.85) 100%);
+}
+
+.oxy-glow {
+  background: radial-gradient(closest-side, rgba(166,230,53,.85), rgba(136,199,10,.45) 45%, transparent 78%);
+  filter: blur(2px);
+}
+
+.acid-rule {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #88c70a 18%, #a6e635 50%, #88c70a 82%, transparent);
+}
+
+/* ── Activity row hover accent ─────────────────────────────────────── */
+.activity-row {
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.activity-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ac, #88c70a);
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.activity-row:hover::before { transform: scaleY(1); }
+
+/* ── Ticker animation ──────────────────────────────────────────────── */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: inline-flex;
+  animation: ticker-scroll 28s linear infinite;
+  white-space: nowrap;
+}
+
+/* ── Hero entrance animation ───────────────────────────────────────── */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-animate-1 { animation: hero-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-animate-2 { animation: hero-in 0.7s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-animate-3 { animation: hero-in 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Button active press ───────────────────────────────────────────── */
+.btn-toxic:active { transform: translateY(1px); }
+
+/* ── Responsive nav ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .nav-links-desktop { display: none; }
+  .hero-spine { display: none; }
+  .about-deco { display: none; }
+}
